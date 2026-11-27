@@ -5,9 +5,11 @@
 [ext_resource type="Script" uid="uid://bv43n80mt3eot" path="res://Godot/Scripts/defilling_tiles.gd" id="2_sp0nr"]
 [ext_resource type="Texture2D" uid="uid://bsad5u1588gs6" path="res://Assets/ButtonIcon-N64-A.svg" id="3_w4e0p"]
 [ext_resource type="Texture2D" uid="uid://b2uo3imrjq2co" path="res://Assets/ButtonIcon-N64-B.svg" id="4_7culh"]
-[ext_resource type="AudioStream" uid="uid://bxi6inw3a2d7p" path="res://Assets/Music/Go with the Bros. - Mario & Luigi Dream Team Music Extended.mp3" id="5_gke8p"]
 [ext_resource type="Texture2D" uid="uid://dad25rist7e0d" path="res://Assets/Icons/language_24dp_E8EAED_FILL0_wght400_GRAD0_opsz24.svg" id="5_l3skt"]
 [ext_resource type="Texture2D" uid="uid://tj2yljflsvbq" path="res://icon.svg" id="7_4f3pd"]
+[ext_resource type="AudioStream" uid="uid://2q5vlln3uhp" path="res://Assets/Music/hotelmania.mp3" id="8_6rlfg"]
+[ext_resource type="Texture2D" uid="uid://cefwb64it1for" path="res://Assets/load.png" id="9_73l35"]
+[ext_resource type="SpriteFrames" uid="uid://d36qea4hu6vc6" path="res://loading_spriteframe.tres" id="10_73l35"]
 
 [sub_resource type="GDScript" id="GDScript_h2xok"]
 resource_name = "tp_to_scene"
@@ -17,6 +19,14 @@ script/source = "extends Control
 #var overworld_scene = preload(\"res://Godot/Scene/overworld_test.tscn\")
 #var multi_world = preload(\"res://Godot/Scene/hotel scene.tscn\")
 
+func _ready() -> void:
+	if not Globals.has_seen_main_menu_already:
+		$AnimationPlayer.play(&\"entering\")
+		Globals.has_seen_main_menu_already = true
+	else:
+		$TextureRect.hide()
+		$MainMenu/BackgroundMusic.play()
+		$AnimationPlayer.play(&\"idle_comp\")
 func change_scene(scene : PackedScene):
 	#V - this method allow to call \"get_tree().change_scene_to_packed(scene)\" but at the end of the game frame : for safe execution.
 	get_tree().call_deferred(\"change_scene_to_packed\",scene)
@@ -65,6 +75,265 @@ func _on_button_steam_pressed() -> void:
 	pass # Replace with function body.
 "
 
+[sub_resource type="Gradient" id="Gradient_73l35"]
+offsets = PackedFloat32Array(0.9271917, 1)
+colors = PackedColorArray(0, 1, 0, 0, 0, 1, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gllrq"]
+gradient = SubResource("Gradient_73l35")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0.499)
+
+[sub_resource type="Animation" id="Animation_dwnwo"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MainMenu/Control2/TextureRect:size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1152, 306.519)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MainMenu/Control2/TextureRect:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-556, -133.2595)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MainMenu/Control2/TextureRect:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("TextureRect/ColorRect:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("TextureRect:texture:fill_to")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.5, 0.499)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("TextureRect/ColorRect/AnimatedSprite2D:modulate")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("TextureRect:mouse_filter")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("TextureRect:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("MainMenu/BackgroundMusic:playing")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("MainMenu/Control2:rotation")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_7uv1l"]
+resource_name = "entering"
+length = 3.5000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect/ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TextureRect:texture:fill_to")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.6, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.5, 0.499), Vector2(0.5, 0.499), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("TextureRect/ColorRect/AnimatedSprite2D:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1, 2, 2.5),
+"transitions": PackedFloat32Array(2, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("TextureRect:mouse_filter")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 2]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("TextureRect:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("MainMenu/BackgroundMusic:playing")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.033333335, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_73l35"]
+resource_name = "idle_comp"
+length = 6.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MainMenu/Control2:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2, 4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 0.03490658503988659, -0.03490658503988659]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MainMenu/Control2/TextureRect:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-556, -133.2595)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MainMenu/Control2/TextureRect:size")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1152, 306.519)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7uv1l"]
+_data = {
+&"RESET": SubResource("Animation_dwnwo"),
+&"entering": SubResource("Animation_7uv1l"),
+&"idle_comp": SubResource("Animation_73l35")
+}
+
 [node name="Control" type="Control" unique_id=956373467]
 layout_mode = 3
 anchors_preset = 15
@@ -74,7 +343,15 @@ grow_horizontal = 2
 grow_vertical = 2
 script = SubResource("GDScript_h2xok")
 
-[node name="TextureRect2" type="TextureRect" parent="." unique_id=385396233]
+[node name="MainMenu" type="Control" parent="." unique_id=1651192430]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect2" type="TextureRect" parent="MainMenu" unique_id=385396233]
 texture_repeat = 2
 layout_mode = 0
 offset_right = 2880.0
@@ -88,59 +365,86 @@ script = ExtResource("2_sp0nr")
 parkour_times = 2
 seconds = 15.0
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1796895914]
+[node name="Control2" type="Control" parent="MainMenu" unique_id=261270102]
 layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 306.519
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.999939
+offset_top = 133.0
+offset_right = 19.000061
+offset_bottom = 173.0
 grow_horizontal = 2
-texture = ExtResource("2_osf7l")
-expand_mode = 5
 
-[node name="Control" type="VBoxContainer" parent="." unique_id=1228240990]
+[node name="TextureRect" type="TextureRect" parent="MainMenu/Control2" unique_id=1796895914]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -225.0
-offset_right = 75.0
-offset_bottom = 200.0
+offset_left = -576.0
+offset_top = -153.2595
+offset_right = 576.0
+offset_bottom = 153.2595
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_osf7l")
+expand_mode = 5
 
-[node name="Button" type="Button" parent="Control" unique_id=349178562]
+[node name="Control" type="VBoxContainer" parent="MainMenu" unique_id=1228240990]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -69.0
+offset_right = 150.0
+offset_bottom = 69.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_position = Vector2(0, 50)
+
+[node name="ReferenceRect" type="ReferenceRect" parent="MainMenu/Control" unique_id=1315570788]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="Button" type="Button" parent="MainMenu/Control" unique_id=349178562]
+custom_minimum_size = Vector2(0, 35)
 layout_mode = 2
 text = "Battle Scene"
 icon = ExtResource("3_w4e0p")
 expand_icon = true
 
-[node name="Button2" type="Button" parent="Control" unique_id=1602930223]
+[node name="Button2" type="Button" parent="MainMenu/Control" unique_id=1602930223]
+custom_minimum_size = Vector2(0, 35)
 layout_mode = 2
 text = "Overworld Scene"
 icon = ExtResource("4_7culh")
 expand_icon = true
 
-[node name="Button3" type="Button" parent="Control" unique_id=897756420]
+[node name="Button3" type="Button" parent="MainMenu/Control" unique_id=897756420]
+custom_minimum_size = Vector2(0, 35)
 layout_mode = 2
 text = "Multiplayer Test Scene"
 icon = ExtResource("5_l3skt")
 expand_icon = true
 
-[node name="Button4" type="Button" parent="Control" unique_id=353397301]
+[node name="Button4" type="Button" parent="MainMenu/Control" unique_id=353397301]
+custom_minimum_size = Vector2(0, 35)
 layout_mode = 2
 text = "Steam Test Scene"
 icon = ExtResource("7_4f3pd")
 expand_icon = true
 
-[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=65773207]
-stream = ExtResource("5_gke8p")
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="MainMenu" unique_id=65773207]
+stream = ExtResource("8_6rlfg")
 volume_db = -13.0
-autoplay = true
+parameters/looping = true
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=289166164]
+[node name="MarginContainer" type="MarginContainer" parent="MainMenu" unique_id=289166164]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -153,20 +457,69 @@ theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="PanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=35726965]
+[node name="PanelContainer" type="PanelContainer" parent="MainMenu/MarginContainer" unique_id=35726965]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/PanelContainer" unique_id=1311323934]
+[node name="MarginContainer" type="MarginContainer" parent="MainMenu/MarginContainer/PanelContainer" unique_id=1311323934]
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/PanelContainer/MarginContainer" unique_id=1667161734]
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenu/MarginContainer/PanelContainer/MarginContainer" unique_id=1667161734]
 layout_mode = 2
 
-[connection signal="pressed" from="Control/Button" to="." method="_on_button_battle_pressed"]
-[connection signal="pressed" from="Control/Button2" to="." method="_on_button_overworld_pressed"]
-[connection signal="pressed" from="Control/Button3" to="." method="_on_button_multiplayer_pressed"]
-[connection signal="pressed" from="Control/Button4" to="." method="_on_button_steam_pressed"]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1673449478]
+clip_children = 2
+custom_minimum_size = Vector2(1152, 1152)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.0
+offset_top = -577.0
+offset_right = 576.0
+offset_bottom = 575.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+texture = SubResource("GradientTexture2D_gllrq")
+expand_mode = 1
+
+[node name="ColorRect" type="ColorRect" parent="TextureRect" unique_id=1423658384]
+custom_minimum_size = Vector2(1152, 649)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TextureRect3" type="TextureRect" parent="TextureRect/ColorRect" unique_id=1842176845]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("9_73l35")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="TextureRect/ColorRect" unique_id=1604525238]
+position = Vector2(1107, 581)
+scale = Vector2(0.2, 0.2)
+sprite_frames = ExtResource("10_73l35")
+autoplay = "default"
+frame_progress = 0.9437315
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=162778292]
+libraries/ = SubResource("AnimationLibrary_7uv1l")
+autoplay = &"RESET"
+next/entering = &"idle_comp"
+
+[connection signal="pressed" from="MainMenu/Control/Button" to="." method="_on_button_battle_pressed"]
+[connection signal="pressed" from="MainMenu/Control/Button2" to="." method="_on_button_overworld_pressed"]
+[connection signal="pressed" from="MainMenu/Control/Button3" to="." method="_on_button_multiplayer_pressed"]
+[connection signal="pressed" from="MainMenu/Control/Button4" to="." method="_on_button_steam_pressed"]

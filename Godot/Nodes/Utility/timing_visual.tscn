@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://bvm4bxuj2w1mx"]
+
+[ext_resource type="Script" uid="uid://8s71jjicantl" path="res://Godot/Scripts/Utility/timing_visuals.gd" id="1_giieu"]
+[ext_resource type="Texture2D" uid="uid://do6d60od41vmg" path="res://addons/anthonyec.camera_preview/Pin.svg" id="2_hmaxa"]
+
+[node name="Control" type="Control" unique_id=1028111313]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_giieu")
+timing_colors = Array[Color]([Color(0.6, 1, 0.62666667, 1), Color(0.9733333, 1, 0.6, 1), Color(1, 0.7133333, 0.6, 1), Color(1, 0.58000004, 0.75499994, 1), Color(0.8, 0.6, 1, 1), Color(0.55, 0.7825, 1, 1)])
+timings = Array[float]([0.0, 3.0, 6.0, 7.0, 10.0, 15.0])
+cursor_time = 0.935
+
+[node name="Control" type="Control" parent="." unique_id=538464798]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="Control" unique_id=314694036]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -227.5
+offset_top = -50.0
+offset_right = 227.5
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="Control/PanelContainer" unique_id=2017238087]
+layout_mode = 2
+size_flags_vertical = 1
+show_percentage = false
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/PanelContainer" unique_id=814001393]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Cursor" type="Panel" parent="Control" unique_id=1234561218]
+layout_mode = 0
+offset_right = 5.0
+offset_bottom = 30.0
+
+[node name="TextureRect" type="TextureRect" parent="Control/Cursor" unique_id=1169713393]
+layout_mode = 0
+offset_left = -5.5
+offset_top = -7.07
+offset_right = 10.499996
+offset_bottom = 8.93
+texture = ExtResource("2_hmaxa")
+expand_mode = 1

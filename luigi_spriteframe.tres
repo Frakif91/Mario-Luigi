@@ -771,6 +771,10 @@ region = Rect2(900, 210, 90, 70)
 atlas = ExtResource("1_mk40r")
 region = Rect2(990, 210, 90, 70)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_3pwnu"]
+atlas = ExtResource("1_mk40r")
+region = Rect2(0, 1190, 90, 70)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_y3bg4"]
 atlas = ExtResource("1_mk40r")
 region = Rect2(0, 490, 90, 70)
@@ -2753,6 +2757,14 @@ animations = [{
 "loop": 1,
 "name": &"idle",
 "speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3pwnu")
+}],
+"loop": 1,
+"name": &"idle-diagonal",
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,

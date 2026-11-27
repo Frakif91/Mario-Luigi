@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://4s0dtjym2an5"]
+
+[ext_resource type="Texture2D" uid="uid://bttlcp3mi0wwr" path="res://Assets/Healths.png" id="1_nqbca"]
+[ext_resource type="Script" uid="uid://cfhoyl60ud7ot" path="res://Godot/Scripts/Utility/TexturedNumbers.gd" id="2_t7fxf"]
+[ext_resource type="Texture2D" uid="uid://56b044xq0dta" path="res://Assets/Numbers/0.png" id="3_0qg51"]
+[ext_resource type="Texture2D" uid="uid://c8qga18gqccj4" path="res://Assets/Numbers/1.png" id="4_wprgj"]
+[ext_resource type="Texture2D" uid="uid://bipvm1mjnlti" path="res://Assets/Numbers/2.png" id="5_knaht"]
+[ext_resource type="Texture2D" uid="uid://j8mocvjm3wcr" path="res://Assets/Numbers/3.png" id="6_md0dl"]
+[ext_resource type="Texture2D" uid="uid://dq5gf0ogid1y6" path="res://Assets/Numbers/4.png" id="7_va3l0"]
+[ext_resource type="Texture2D" uid="uid://bwuvdft2fxsqm" path="res://Assets/Numbers/5.png" id="8_t1ht7"]
+[ext_resource type="Texture2D" uid="uid://cqx7b0c4e6ll2" path="res://Assets/Numbers/6.png" id="9_lhq3k"]
+[ext_resource type="Texture2D" uid="uid://cirhg5cvphb8q" path="res://Assets/Numbers/7.png" id="10_rqv4y"]
+[ext_resource type="Texture2D" uid="uid://cfh2cb7ddi3rm" path="res://Assets/Numbers/8.png" id="11_ga3rl"]
+[ext_resource type="Texture2D" uid="uid://ode65m5hqba2" path="res://Assets/Numbers/9.png" id="12_viutq"]
+
+[node name="Control" type="Control" unique_id=1814902520]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="UI_Health" type="ReferenceRect" parent="." unique_id=1939420706]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.00694444
+anchor_top = 0.592593
+anchor_right = 0.215278
+anchor_bottom = 0.987654
+grow_vertical = 0
+pivot_offset = Vector2(0, 256)
+border_width = 3.0
+
+[node name="Health Icon" type="Sprite2D" parent="UI_Health" unique_id=731998561]
+position = Vector2(0, 256)
+texture = ExtResource("1_nqbca")
+centered = false
+offset = Vector2(0, -256)
+
+[node name="HP" type="Control" parent="UI_Health" unique_id=359928702 node_paths=PackedStringArray("display_container")]
+custom_minimum_size = Vector2(80, 48)
+layout_mode = 1
+anchor_left = 0.332031
+anchor_top = 0.222657
+anchor_right = 0.871093
+anchor_bottom = 0.486329
+offset_right = -57.999985
+offset_bottom = -19.499893
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(1.5, 1.5)
+script = ExtResource("2_t7fxf")
+numbers = Array[Texture2D]([ExtResource("3_0qg51"), ExtResource("4_wprgj"), ExtResource("5_knaht"), ExtResource("6_md0dl"), ExtResource("7_va3l0"), ExtResource("8_t1ht7"), ExtResource("9_lhq3k"), ExtResource("10_rqv4y"), ExtResource("11_ga3rl"), ExtResource("12_viutq")])
+display_container = NodePath("HBoxContainer")
+number_of_digits = null
+show_leading_zeros = null
+value = 66
+metadata/_edit_use_anchors_ = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI_Health/HP" unique_id=819166300]
+layout_mode = 0
+offset_right = 87.999985
+offset_bottom = 43.999756
+
+[node name="BP" type="Control" parent="UI_Health" unique_id=1435692277]
+custom_minimum_size = Vector2(80, 48)
+layout_mode = 1
+anchor_left = 0.3125
+anchor_top = 0.539063
+anchor_right = 0.851562
+anchor_bottom = 0.802735
+offset_right = -58.000015
+offset_bottom = -19.499893
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(1.5, 1.5)
+metadata/_edit_use_anchors_ = true

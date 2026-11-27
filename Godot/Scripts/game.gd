@@ -10,7 +10,6 @@ signal animation_called_event
 @onready var mario_anim = $"MarioAnimations"
 @onready var ratings = $"UI/Ratings/RatingsAnim"
 @onready var main_camera : BattleCamera = $"MainCamera"
-
 @export var brothers_path : Dictionary = {"Mario" = ^"Characters/Mario", "Luigi" = ^"Characters/Luigi"}
 var brothers : Dictionary[String, BrotherCB3] = {}
 @export var enemies_path : Array[NodePath] = [^"Characters/Goomba", ^"Characters/Goomba2"]
@@ -19,7 +18,8 @@ var enemies : Array[EnemyUnit] = []
 
 #region Config / Constants
 @export var transition_speed_multiplier = 1.0
-@export var is_debug = true
+@export var rpg_system := true
+@export var is_debug := true
 
 var damage_instance = preload("res://Godot/Nodes/damage_display.tscn")
 var jump_class = preload("res://Godot/Scripts/manual_animations.gd")
@@ -70,7 +70,7 @@ func _ready() -> void:
 	choosecube.change_block.connect(changed_block)
 
 	jump_process = jump_class.new(
-		$"Characters/Mario", $"Characters/Luigi", enemies , $"UI/Ratings/RatingsAnim", set_visible_choosecube
+		$"Characters/Mario", $"Characters/Luigi", enemies , $"UI/Ratings/RatingsAnim"
 	)
 	add_child(jump_process)
 
@@ -87,7 +87,8 @@ func _ready() -> void:
 	for bro : BrotherCB3 in brothers.values():
 		bro.animated_sprite.offset = animation_offsets.get("idle", Vector2.ZERO)
 
-	itemlist.set_deferred(&"size", Vector2(1152,648)) # In case of problems
+	# Line on the bottom indeed cause problems.
+	#itemlist.set_deferred(&"size", Vector2(1152,648)) # In case of problems
 	anima.play(&"show_itemlist")
 	anima.advance(0.01)
 	anima.stop()
@@ -128,7 +129,13 @@ func _on_turn_started(actor : Variant) -> void:
 		change_character(actor)
 		set_visible_choosecube()
 	else:
-		_enemy_take_turn(actor)
+		# TODO (assomption) : 30% de chance de faire l'attaque à double cible plutôt
+		# que l'attaque simple. Remplace par la logique de ton choix (spécifique à
+		# un type d'ennemi, un pattern fixe, etc.) une fois que tu sais ce que tu veux.
+		if randf() < 0.3:
+			_enemy_double_jump_attack(actor)
+		else:
+			_enemy_take_turn(actor)
 
 func _on_round_started() -> void:
 	if is_debug:
@@ -143,7 +150,7 @@ func _on_actor_defeated(actor : Variant) -> void:
 		# TODO : anim de KO ennemie, distribution xp_reward/coin_reward, vérifier victoire (enemies tous morts)
 	else:
 		# TODO : anim de KO du bro, vérifier défaite (les deux bros à 0 hp)
-		pass
+		(actor as BrotherCB3).animated_sprite.play("gameover-animation")
 
 ## STUB : logique d'attaque ennemie. Le vrai script custom par ennemi viendra ici,
 ## mais peut réutiliser les fonctions de timing/anim de manual_animations.gd (jump_process)
@@ -167,6 +174,29 @@ func _enemy_take_turn(enemy : EnemyUnit) -> void:
 	target.bro.hp -= enemy.stats.attack
 	if is_debug:
 		print_debug(enemy.stats.enemy_name, " attaque ", target.bro.character_name, " pour ", enemy.stats.attack)
+
+	turn_manager.advance()
+
+## Attaque partagée : le Goomba tente de toucher Mario ET Luigi en même temps.
+## Chacun doit sauter (son propre bouton) pendant la VRAIE pulse -- les autres
+## pulses sont des feintes visuellement identiques, pour empêcher le joueur de
+## juste spammer le bouton de saut sans regarder.
+func _enemy_double_jump_attack(enemy : EnemyUnit) -> void:
+	Globals.RPG.combat_state = Globals.RPG.combat_turn.ENEMY_TELEGRAPH
+	$"Pointer".visible = false
+
+	var was_hit : Dictionary = await jump_process.double_jump_attack(brothers, enemy, 2)
+
+	Globals.RPG.combat_state = Globals.RPG.combat_turn.ENEMY_ACTION
+	for bro_name in was_hit:
+		var bro : BrotherCB3 = brothers[bro_name]
+		if was_hit[bro_name]:
+			bro.bro.hp -= enemy.stats.attack
+			show_damage(enemy.stats.attack, bro.position + Vector3(0.1 + randf() / 5., 0.4 + randf() / 5., 0), DamageAnouncerTexture.BackGroundTexture.DAMAGE)
+			if is_debug:
+				print_debug(bro_name, " touché par l'attaque double du Goomba")
+		elif is_debug:
+			print_debug(bro_name, " a esquivé l'attaque double")
 
 	turn_manager.advance()
 #endregion
@@ -224,7 +254,10 @@ func _end_player_action() -> void:
 	for bro : BrotherCB3 in brothers.values():
 		bro.bro.overrite_animation = false
 	Globals.cur_brother.animated_sprite.offset = animation_offsets["idle"]
-	turn_manager.advance()
+	if rpg_system:
+		turn_manager.advance()
+	else:
+		turn_manager.turn_started.emit(turn_manager.current_actor())
 
 func _input_target_switch() -> void:
 	if Input.is_action_just_pressed(&"MenuDown"):

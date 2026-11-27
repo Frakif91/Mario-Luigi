@@ -5,6 +5,8 @@ class_name Actions
 @export var ease_in_curve : Curve
 @export var ease_out_curve : Curve
 
+signal attack_ended()
+
 var mario_variable : BrotherCB3
 var luigi_variable : BrotherCB3
 var enemies_variable : Array[EnemyUnit]
@@ -30,8 +32,6 @@ func _play_audio(audio_file):
 	audio_player.stream = audio_file
 	audio_player.play()
 
-var choosecube_visible : Callable
-
 var is_debug = true
 var damage_instance = preload("res://Godot/Nodes/damage_display.tscn")
 var stop_animation = false
@@ -40,12 +40,11 @@ enum results {NONE,SUCESS,FAIL,GOOD}
 
 @onready var animation_timer = Timer.new()
 
-func _init(Mario : BrotherCB3 = null, Luigi : BrotherCB3 = null, Enemies : Array[EnemyUnit] = [], Ratings : AnimationPlayer = null, choosecube_visibility : Callable = (func(): pass)):
+func _init(Mario : BrotherCB3 = null, Luigi : BrotherCB3 = null, Enemies : Array[EnemyUnit] = [], Ratings : AnimationPlayer = null):
 	mario_variable = Mario
 	luigi_variable = Luigi
 	enemies_variable = Enemies
 	ratings_variable = Ratings
-	choosecube_visible = choosecube_visibility
 
 	print("Set Variables")
 	#mario_anim = mario_variable.animated_sprite
@@ -104,6 +103,13 @@ func _jump_manual_animation(enemy_position: Vector3, enemy_sprite : AnimatedSpri
 	cur_enemy_sprite = enemy_sprite
 	var step : int = 0
 
+	var timing_visual : TimingIndicator = preload("res://Godot/Nodes/Utility/timing_visual.tscn").instantiate()
+	if debugger:
+		get_tree().current_scene.add_child(timing_visual)
+		timing_visual.timings = [0.0,jump_minimal_window,jump_minimal_good_window,jump_maximal_good_window,jump_maximal_window,1.5]
+		timing_visual.important_index = 3
+		#timing_visual.timing_colors = []
+
 	var init_anima = _init_animation(true) 
 	var action_brother : BrotherCB3 = init_anima[0]
 	var og_position : Vector3 = init_anima[1]
@@ -112,6 +118,8 @@ func _jump_manual_animation(enemy_position: Vector3, enemy_sprite : AnimatedSpri
 	_play_audio(SFX.RUN)
 	while (animation_timer.time_left > 0 and not stop_animation):
 		progression = (total_time - animation_timer.time_left/animation_speed)
+		if not does_have_result:
+			timing_visual.cursor_time = progression
 		# if (progression < 0.5 and step):
 		#     action_brother.animated_sprite.play(&"walking")
 		if (progression > 0.5 and progression <= 0.95):
@@ -141,6 +149,7 @@ func _jump_manual_animation(enemy_position: Vector3, enemy_sprite : AnimatedSpri
 			if result:
 				does_have_result = true
 		await Globals.wait(0.001)
+	timing_visual.queue_free()
 	if result:
 		return result
 	else:
@@ -149,19 +158,16 @@ func _jump_manual_animation(enemy_position: Vector3, enemy_sprite : AnimatedSpri
 	#_jump_disable_hit()
 
 #region Check Hit
-func jump_check_hit(progression,jump_minimal_good_window,jump_maximal_good_window):
+func jump_check_hit(progression,jump_minimal_good_window,jump_maximal_good_window) -> results:
 	if Input.is_action_just_pressed(Globals.cur_brother.bro.action_button):
 		print_debug("Sucess or not >>>  ",jump_minimal_good_window,"<",progression,"<",jump_maximal_good_window)
 			#print("Test Variable", _jump_minimal_window, _jump_timing, _jump_maximal_window)
 		if progression >= jump_minimal_good_window and progression <= jump_maximal_good_window:
 			return results.SUCESS
-		else:
-			return results.FAIL
-	else:
-		if progression > jump_maximal_good_window:
-			return results.FAIL
-		else:
-			return results.NONE
+		return results.FAIL
+	if progression > jump_maximal_good_window:
+		return results.FAIL
+	return results.NONE
 
 # #region Bro Attack
 # func bro1_multiple_jump_check(progression,jump_minimal_good_window,jump_maximal_good_window):
@@ -315,7 +321,7 @@ func fail_stomp():
 		#     action_brother.animated_sprite.play(&"walking")
 	await Globals.wait(0.001)
 	action_brother.position = og_position
-	choosecube_visible.call()
+	return
 		
 func _double_jump_manual(enemy_position : Vector3):
 	var animation_speed = (1.1)**-1 #Animation speed = x1.1
@@ -327,7 +333,7 @@ func _double_jump_manual(enemy_position : Vector3):
 	var jump_maximal_window = 1.15
 	var jump_maximal_good_window = 1.1
 	var does_have_result = false
-	var result
+	var result : results
 
 	var init_anima = _init_animation(true) 
 	var action_brother : BrotherCB3 = init_anima[0]
@@ -336,8 +342,16 @@ func _double_jump_manual(enemy_position : Vector3):
 
 	action_brother.animated_sprite.billboard = BaseMaterial3D.BILLBOARD_DISABLED
 
+	var timing_visual : TimingIndicator = preload("res://Godot/Nodes/Utility/timing_visual.tscn").instantiate()
+	if debugger:
+		get_tree().current_scene.add_child(timing_visual)
+		timing_visual.timings = [0.0,jump_minimal_window,jump_minimal_good_window,jump_maximal_good_window,jump_maximal_window]
+		timing_visual.important_index = 2
+
 	while (animation_timer.time_left > 0 and not stop_animation):
 		progression = (animation_timer.wait_time - animation_timer.time_left)/animation_speed
+		if not does_have_result:
+			timing_visual.cursor_time = progression
 
 		if (progression < 0.3):
 			action_brother.animated_sprite.play(&"jump_pirouette")
@@ -372,6 +386,7 @@ func _double_jump_manual(enemy_position : Vector3):
 				does_have_result = true
 		await Globals.wait(0.001)
 
+	timing_visual.queue_free()
 	action_brother.animated_sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	if result:
 		return result
@@ -436,8 +451,8 @@ func eat_animation(sprite : Sprite3D, _heal_sfx : AudioStreamPlayer, show_sfx : 
 	#   open-mouth
 	#   close-mouth
 	#   tummy
-	sprite.position.x = og_position.x + 0.25
-	sprite.position.y = og_position.y + 0.1
+	sprite.position.x = og_position.x + 0.28
+	sprite.position.y = og_position.y + 0.11
 	sprite.position.z = og_position.z + (-0.001) #Be infront of the brother's sprite
 	action_brother.animated_sprite.play(&"taking-out-item")
 	while (animation_timer.time_left > 0 and not stop_animation):
@@ -509,10 +524,18 @@ func _hammer_manual_animation(enemy_position: Vector3, enemy_sprite : AnimatedSp
 	var action_brother : BrotherCB3 = init_anima[0]
 	var og_position : Vector3 = init_anima[1]
 
+	var timing_visual : TimingIndicator = preload("res://Godot/Nodes/Utility/timing_visual.tscn").instantiate()
+	if debugger:
+		get_tree().current_scene.add_child(timing_visual)
+		timing_visual.timings = [0.0,hammer_minimal_window,hammer_minimal_good_window,hammer_maximal_good_window,hammer_maximal_window,3.5]
+		timing_visual.important_index = 3
+
 	action_brother.animated_sprite.play(&"hammer_taking_out")
 	_play_audio(hammer_takeout)
 	while (animation_timer.time_left > 0 and not stop_animation):
 		progression = (total_time - animation_timer.time_left/animation_speed)
+		if not does_have_result:
+			timing_visual.cursor_time = progression
 
 		if (progression > 0.8 and progression < 1.9):
 			action_brother.position.x = lerp(og_position.x,enemy_position.x - 0.3,get_percentage(progression,0.8,1.9))
@@ -551,12 +574,15 @@ func _hammer_manual_animation(enemy_position: Vector3, enemy_sprite : AnimatedSp
 		if (progression > hammer_minimal_window and progression < hammer_maximal_window and not does_have_result):
 			result = jump_check_hit(progression,hammer_minimal_good_window,hammer_maximal_good_window)
 			if result:
+				timing_visual.queue_free()
 				return result
 		
 		if (progression > hammer_maximal_window):
+			timing_visual.queue_free()
 			return Actions.results.NONE
 
 		await Globals.wait(0.001)
+	
 
 func _hammer_bad():
 	_play_audio(hammer_go)
@@ -627,9 +653,8 @@ func _hammer_excellent():
 	audio_player.pitch_scale = 1.1
 	(get_viewport().get_camera_3d() as BattleCamera).cur_transform = CameraTransform.new(Globals.cur_brother.position + Vector3(0.2,0.3,1.5), Vector3(-0.38, 0, 0), 50)
 	_play_audio(preload("res://Assets/SFX/hammershine.wav"))
-	for o in range(4):
-		Globals.cur_brother.animated_sprite.play(&"hammer_charged")
-		await Globals.cur_brother.animated_sprite.animation_finished
+	Globals.cur_brother.animated_sprite.play(&"hammer_charged")
+	await Globals.wait(0.5)
 	_play_audio(hammer_go)
 	Globals.cur_brother.animated_sprite.play(&"hammer_exellent_attack")
 	await Globals.cur_brother.animated_sprite.animation_finished
@@ -680,6 +705,71 @@ func _hammer_excellent():
 	#     return results.FAIL
 	#action_brother.position = og_position
 	#_jump_disable_hit()
+
+#region Double Target Attack
+## (les deux frères doivent sauter, avec feintes)
+##
+## Attaque partagée : touche Mario ET Luigi en même temps, sauf si CHACUN saute
+## (son propre bouton) au bon moment. L'ennemi enchaîne plusieurs "pulses" ;
+## une seule est la vraie attaque, les autres sont des feintes identiques en
+## apparence (sinon elles seraient repérables et inutiles). La position de la
+## vraie pulse dans la séquence est tirée au hasard à chaque appel.
+##
+## target_brothers : dictionnaire {nom: BrotherCB3} des cibles (typiquement `brothers` de game.gd)
+## feint_count : nombre de feintes avant/après la vraie pulse (donc feint_count+1 pulses au total)
+## pulse_window : durée en secondes de la fenêtre de saut pour CHAQUE pulse
+##
+## Retourne {"Mario": bool a_ete_touche, "Luigi": bool a_ete_touche, ...}
+##
+## TODO : les anims utilisées ("idle" pour le télégraphe, "jump-up-right" pour le saut
+## sur place) sont des suppositions -- à remplacer par de vraies anims de charge
+## partagée de l'ennemi et de petit saut réactif des bros si tu en as/veux des dédiées.
+func double_jump_attack(target_brothers : Dictionary, enemy : EnemyUnit, feint_count : int = 2, pulse_window : float = 0.5) -> Dictionary:
+	var pulse_count := feint_count + 1
+	var real_pulse_index := randi_range(0, pulse_count - 1)
+	var jumped_this_pulse : Dictionary = {}
+	var was_hit : Dictionary = {}
+
+	# Sans ça, BrotherCB3._physics_process réécrase "idle"/"thinking" sur les bros
+	# à chaque frame physique tant que combat_state != PLAYER_CHOOSING -- le saut
+	# ne se serait jamais affiché à l'écran, même si le timing était détecté.
+	for bro_name in target_brothers:
+		target_brothers[bro_name].bro.overrite_animation = true
+
+	for pulse_index in range(pulse_count):
+		var is_real := pulse_index == real_pulse_index
+		jumped_this_pulse.clear()
+
+		# Le télégraphe est IDENTIQUE que ce soit une feinte ou la vraie pulse.
+		enemy.animated_sprite.play(&"idle")
+		_play_audio(SFX.JUMP)
+
+		animation_timer.start(pulse_window)
+		while animation_timer.time_left > 0 and not stop_animation:
+			for bro_name in target_brothers:
+				var bro : BrotherCB3 = target_brothers[bro_name]
+				if not jumped_this_pulse.get(bro_name, false) and bro.is_alive() and Input.is_action_just_pressed(bro.bro.action_button):
+					jumped_this_pulse[bro_name] = true
+					bro.animated_sprite.play(&"jump-up-right")
+			await Globals.wait(0.001)
+
+		for bro_name in target_brothers:
+			var bro : BrotherCB3 = target_brothers[bro_name]
+			if jumped_this_pulse.get(bro_name, false):
+				bro.animated_sprite.play(&"idle")
+
+		if is_real:
+			for bro_name in target_brothers:
+				was_hit[bro_name] = not jumped_this_pulse.get(bro_name, false)
+
+		await Globals.wait(0.2) # petite pause entre deux pulses, feinte ou pas
+
+	for bro_name in target_brothers:
+		target_brothers[bro_name].bro.overrite_animation = false
+
+	return was_hit
+#endregion
+
 
 func _victory_screen():
 	animation_timer.start(2)

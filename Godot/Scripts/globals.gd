@@ -21,6 +21,7 @@ var Bros : Dictionary # = {Mario = chr_info.create_character(chr_info.available.
 var cur_brother : BrotherCB3
 var RPG = RPG_System.new()
 var trans_ready_time = 1
+var has_seen_main_menu_already := false
 
 var is_itemlist_opened : bool = false
 var chooseblocks_visible = true

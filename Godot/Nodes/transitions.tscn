@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://tbgjt6hvf0ut"]
 
 [ext_resource type="Script" uid="uid://dtilamh3kejtd" path="res://Godot/Scripts/Utility/transitions.gd" id="1_akd26"]
+[ext_resource type="SpriteFrames" uid="uid://d36qea4hu6vc6" path="res://loading_spriteframe.tres" id="4_e8ky6"]
 [ext_resource type="Texture2D" uid="uid://chwn1br1jchb" path="res://Assets/texture_ml_little.png" id="5_ugxj0"]
 [ext_resource type="Script" uid="uid://bv43n80mt3eot" path="res://Godot/Scripts/defilling_tiles.gd" id="6_uocsw"]
-[ext_resource type="Texture2D" uid="uid://dmodglff3fjxv" path="res://Assets/Handmade/IMG_20240927_141423.png" id="7_3a242"]
 [ext_resource type="FontFile" uid="uid://bjdgtfcm87v6i" path="res://Fonts/Daydream-short.ttf" id="8_epmbo"]
 
 [sub_resource type="Animation" id="Animation_pig56"]
@@ -75,70 +75,6 @@ _data = {
 &"TransitionTopDown": SubResource("Animation_f2ig0")
 }
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_nbsio"]
-atlas = ExtResource("7_3a242")
-region = Rect2(0, 0, 450, 672)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5b4ip"]
-atlas = ExtResource("7_3a242")
-region = Rect2(450, 0, 450, 672)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_mnamu"]
-atlas = ExtResource("7_3a242")
-region = Rect2(900, 0, 450, 672)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_pwtma"]
-atlas = ExtResource("7_3a242")
-region = Rect2(0, 672, 450, 672)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2vnni"]
-atlas = ExtResource("7_3a242")
-region = Rect2(450, 672, 450, 672)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ju28a"]
-atlas = ExtResource("7_3a242")
-region = Rect2(900, 672, 450, 672)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hwk3w"]
-atlas = ExtResource("7_3a242")
-region = Rect2(0, 1344, 450, 672)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_iu6tb"]
-atlas = ExtResource("7_3a242")
-region = Rect2(450, 1344, 450, 672)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_y1fo6"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nbsio")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5b4ip")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_mnamu")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_pwtma")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2vnni")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ju28a")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_hwk3w")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_iu6tb")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 15.0
-}]
-
 [sub_resource type="LabelSettings" id="LabelSettings_dps45"]
 font = ExtResource("8_epmbo")
 font_size = 41
@@ -208,7 +144,7 @@ seconds = 15.0
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Background/LoadingScreen" unique_id=1802278905]
 position = Vector2(1078, 540)
 scale = Vector2(0.3, 0.3)
-sprite_frames = SubResource("SpriteFrames_y1fo6")
+sprite_frames = ExtResource("4_e8ky6")
 autoplay = "default"
 frame_progress = 0.193713
 

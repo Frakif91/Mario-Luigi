@@ -24,6 +24,9 @@ func update_state() -> states:
 	else: cur_state = states.IDLE
 	return cur_state
 
+func is_alive() -> bool:
+	return bro.hp > 0
+
 var bro : Brother
 
 func _ready():
@@ -84,3 +87,7 @@ func _physics_process(delta):
 	# 	velocity.z = move_toward(velocity.z, 0, SPEED)
 
 	move_and_slide()
+
+
+func _on_brother_died():
+	animated_sprite.play(&"gameover-animation")

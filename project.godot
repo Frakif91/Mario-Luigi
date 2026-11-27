@@ -19,14 +19,15 @@ config/version="1.2.5"
 run/main_scene="res://Godot/Scene/title.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 run/max_fps=60
+boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/image="res://Assets/load.png"
 config/icon="res://n_icon.png"
 
 [autoload]
 
-Globals="*res://Godot/Scripts/Utility/globals.gd"
 Transitions="*res://Godot/Nodes/transitions.tscn"
 Debugger="*res://Godot/Scripts/Utility/Debugging.gd"
+Globals="*uid://bxlly201cvsn4"
 
 [debug]
 
@@ -45,7 +46,7 @@ project/assembly_name="Mario & Luigi"
 [editor]
 
 movie_writer/ogv/encoding_speed=3
-movie_writer/movie_file="D:/Mario & Luigi/Mario-Luigi/Movie.avi"
+movie_writer/movie_file="C:/Users/mathm/Documents/MarioLuigi-HotelMania_Menu.ogv"
 
 [editor_plugins]
 

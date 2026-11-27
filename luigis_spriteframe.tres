@@ -110,10 +110,6 @@ region = Rect2(924, 2112, 84, 64)
 atlas = ExtResource("1_520lq")
 region = Rect2(0, 2176, 84, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_tqw1g"]
-atlas = ExtResource("1_520lq")
-region = Rect2(84, 2176, 84, 64)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_diuxr"]
 atlas = ExtResource("1_520lq")
 region = Rect2(168, 2176, 84, 64)
@@ -254,6 +250,22 @@ region = Rect2(1107, 9832, 123, 101)
 atlas = ExtResource("1_520lq")
 region = Rect2(1230, 9832, 123, 101)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ytbb"]
+atlas = ExtResource("1_520lq")
+region = Rect2(123, 9731, 123, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wde8d"]
+atlas = ExtResource("1_520lq")
+region = Rect2(0, 9731, 123, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cd1x6"]
+atlas = ExtResource("1_520lq")
+region = Rect2(246, 9731, 123, 101)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_piji4"]
+atlas = ExtResource("1_520lq")
+region = Rect2(369, 9731, 123, 101)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_h4l5f"]
 atlas = ExtResource("1_520lq")
 region = Rect2(0, 10231, 123, 101)
@@ -337,22 +349,6 @@ region = Rect2(369, 9125, 123, 101)
 [sub_resource type="AtlasTexture" id="AtlasTexture_o30fq"]
 atlas = ExtResource("1_520lq")
 region = Rect2(492, 9125, 123, 101)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wde8d"]
-atlas = ExtResource("1_520lq")
-region = Rect2(0, 9731, 123, 101)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8ytbb"]
-atlas = ExtResource("1_520lq")
-region = Rect2(123, 9731, 123, 101)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_cd1x6"]
-atlas = ExtResource("1_520lq")
-region = Rect2(246, 9731, 123, 101)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_piji4"]
-atlas = ExtResource("1_520lq")
-region = Rect2(369, 9731, 123, 101)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pxr7e"]
 atlas = ExtResource("1_520lq")
@@ -1738,9 +1734,6 @@ animations = [{
 "texture": SubResource("AtlasTexture_ecs6r")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_tqw1g")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_diuxr")
 }, {
 "duration": 1.0,
@@ -1749,7 +1742,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_2eja0")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"gameover-animation",
 "speed": 12.0
 }, {
@@ -1818,7 +1811,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_nou8f")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"hammer_charge",
 "speed": 12.0
 }, {
@@ -1832,7 +1825,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_aqw74")
 }],
-"loop": 0,
+"loop": 1,
 "name": &"hammer_charged",
 "speed": 15.0
 }, {
@@ -1869,10 +1862,55 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_mf313")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ytbb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wde8d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ytbb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wde8d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ytbb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wde8d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ytbb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wde8d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ytbb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wde8d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cd1x6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cd1x6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cd1x6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cd1x6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_piji4")
 }],
 "loop": 0,
 "name": &"hammer_exellent_attack",
-"speed": 24.0
+"speed": 30.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -2498,7 +2536,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qyieh")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"jump_great",
 "speed": 5.0
 }, {
@@ -2517,7 +2555,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"jump_on_enemy",
-"speed": 10.0
+"speed": 20.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -2610,7 +2648,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"luigi-revived",
-"speed": 15.0
+"speed": 20.0
 }, {
 "frames": [],
 "loop": 1,

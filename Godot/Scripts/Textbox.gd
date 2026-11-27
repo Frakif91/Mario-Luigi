@@ -62,7 +62,7 @@ func _show_dialog():
 		
 		dialog_nextline.emit()
 		dialog_next_sfx.play()
-		await create_tween().tween_property(text_label,^"position",Vector2(6,-100),0.3).finished
+		await create_tween().tween_property(text_label,^"position",Vector2(6,-minimum_minimum_box_size.y),0.3).finished
 		text_label.position = normal_position
 		text_label.visible_characters = 0
 	
